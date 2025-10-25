@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "canva": {
+      "command": "python",
+      "args": [
+        "/absolute/path/to/canva_mcp_server.py"
+      ],
+      "env": {
+        "CANVA_API_KEY": "your_api_key_here",
+        "CANVA_CLIENT_ID": "your_client_id_here",
+        "CANVA_CLIENT_SECRET": "your_client_secret_here"
+      }
+    }
+  }
+}

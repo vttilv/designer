@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Canva MCP Server - Sample Evaluation Questions
+
+These evaluation questions test whether LLMs can effectively use the Canva MCP server
+to accomplish realistic tasks. Each question requires multiple tool calls and deep
+exploration of the available tools.
+
+To run these evaluations, you'll need:
+1. A working Canva MCP server with real API credentials
+2. Actual Canva designs in your account
+3. The MCP evaluation harness
+
+Note: Replace design IDs and expected answers with actual values from your Canva account.
+-->
+
+<evaluation>
+  <qa_pair>
+    <question>Search for all designs that contain the word "presentation" in their title and are owned by me. How many such designs exist?</question>
+    <answer>5</answer>
+    <!-- Update this answer based on your actual Canva account -->
+  </qa_pair>
+
+  <qa_pair>
+    <question>Find the design titled "Q4 Marketing Strategy" and tell me how many pages it contains.</question>
+    <answer>12</answer>
+    <!-- Update based on actual design in your account -->
+  </qa_pair>
+
+  <qa_pair>
+    <question>Search for business card templates, find the one most recently modified, and tell me its design ID.</question>
+    <answer>DAF123abc456</answer>
+    <!-- Update with actual design ID from your account -->
+  </qa_pair>
+
+  <qa_pair>
+    <question>Get the content from page 3 of the design with ID DAF789xyz123. What is the main heading text on that page?</question>
+    <answer>Market Analysis Overview</answer>
+    <!-- Update with actual content from your design -->
+  </qa_pair>
+
+  <qa_pair>
+    <question>List all pages in the design titled "Annual Report 2024" and tell me the URL of the thumbnail for page 5.</question>
+    <answer>https://example.com/thumbnails/page5.jpg</answer>
+    <!-- Update with actual thumbnail URL -->
+  </qa_pair>
+
+  <qa_pair>
+    <question>Search for designs shared with me (not owned by me) and sort them by title in ascending order. What is the title of the first design in the results?</question>
+    <answer>Collaboration Template A</answer>
+    <!-- Update based on shared designs in your account -->
+  </qa_pair>
+
+  <qa_pair>
+    <question>Find the design with ID DAF456def789, check when it was last updated, and tell me the date in YYYY-MM-DD format.</question>
+    <answer>2024-10-15</answer>
+    <!-- Update with actual modification date -->
+  </qa_pair>
+
+  <qa_pair>
+    <question>Search for all presentation designs modified in October 2024. How many pages in total do all these presentations have combined?</question>
+    <answer>87</answer>
+    <!-- Calculate based on your actual presentations -->
+  </qa_pair>
+
+  <qa_pair>
+    <question>Get the design details for ID DAFabc123xyz, then list its pages, then extract content from pages 1 and 3. How many text elements are there across both pages combined?</question>
+    <answer>14</answer>
+    <!-- Count actual text elements from specified pages -->
+  </qa_pair>
+
+  <qa_pair>
+    <question>Search for designs containing "social media" in the title, find the one with the most recent creation date, get its details, and tell me the owner's name.</question>
+    <answer>Jane Smith</answer>
+    <!-- Update with actual owner name from your account -->
+  </qa_pair>
+</evaluation>
+
+<!--
+Instructions for Creating Custom Evaluations:
+
+1. TOOL INSPECTION
+   - List all available tools: search_designs, get_design_details, get_design_content, list_design_pages
+   - Understand what each tool can do and its parameters
+   - Note any limitations (e.g., character limits, pagination)
+
+2. CONTENT EXPLORATION
+   - Use search_designs to explore what designs exist
+   - Use get_design_details to understand design properties
+   - Use list_design_pages to see page structure
+   - Use get_design_content to examine text content
+
+3. QUESTION GENERATION
+   - Create questions that require 2-5 tool calls
+   - Ensure questions are realistic (things users actually want to know)
+   - Make questions independent (don't rely on previous answers)
+   - Include various difficulty levels (simple to complex)
+   - Cover different tool combinations
+
+4. ANSWER VERIFICATION
+   - Solve each question yourself using the tools
+   - Verify the answer is stable (won't change over time)
+   - Ensure answer is specific and verifiable
+   - Document the tool sequence needed to answer
+
+5. QUESTION QUALITY CHECKLIST
+   - [ ] Question is clear and unambiguous
+   - [ ] Answer is a single, verifiable value
+   - [ ] Requires multiple tool calls (2-5)
+   - [ ] Based on real data in your Canva account
+   - [ ] Answer won't change unexpectedly
+   - [ ] No external knowledge required
+   - [ ] Tests meaningful use case
+
+Example Question Creation Process:
+
+Step 1: Explore what exists
+- search_designs() → See available designs
+- get_design_details(design_id) → Check properties
+
+Step 2: Identify interesting patterns
+- Designs with multiple pages
+- Designs with specific content
+- Designs with certain creation/modification dates
+
+Step 3: Craft question
+"Find the presentation about 'Product Launch' and tell me how many 
+ text elements are on page 2"
+
+Step 4: Verify answer
+- search_designs(query="Product Launch", ...)
+- get_design_details(design_id="DAFxxx") → Get design info
+- list_design_pages(design_id="DAFxxx") → Verify has page 2
+- get_design_content(design_id="DAFxxx", pages=[2]) → Count text elements
+- Verified answer: 8 text elements
+
+Step 5: Create qa_pair
+<qa_pair>
+  <question>Find the presentation about 'Product Launch' and tell me how many text elements are on page 2</question>
+  <answer>8</answer>
+</qa_pair>
+
+TIPS FOR GOOD EVALUATIONS:
+
+1. Mix complexity levels
+   - Simple: 2 tool calls, direct answer
+   - Medium: 3-4 tool calls, some logic required
+   - Complex: 5+ tool calls, aggregation/analysis needed
+
+2. Cover all tools
+   - Ensure each tool is tested in multiple questions
+   - Test different parameter combinations
+   - Include edge cases (pagination, empty results, etc.)
+
+3. Real-world scenarios
+   - "Find all templates for X purpose"
+   - "Extract specific content from design Y"
+   - "Compare designs by creation date"
+   - "Count total pages across multiple designs"
+
+4. Avoid pitfalls
+   - Don't ask about mutable data (current timestamp)
+   - Don't require external knowledge
+   - Don't make questions dependent on each other
+   - Don't use ambiguous language
+
+5. Test incrementally
+   - Run each question individually first
+   - Verify the LLM can solve it
+   - Check answer consistency
+   - Refine question if needed
+
+RUNNING THE EVALUATION:
+
+Once you have your evaluation.xml file:
+
+1. Set up the evaluation harness (see MCP documentation)
+2. Configure with your MCP server
+3. Run: python evaluate.py --eval-file evaluations.xml
+4. Review results and iterate on questions
+
+Target: 80%+ success rate indicates good server quality
+-->
